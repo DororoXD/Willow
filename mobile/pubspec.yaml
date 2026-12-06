@@ -1,0 +1,29 @@
+name: willow
+description: Willow - workload, wellness and burnout-prevention app with a willow tree you grow.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^4.0.0
+  firebase_auth: ^6.0.0
+  google_fonts: ^6.2.1
+  http: ^1.2.2
+  intl: ^0.20.2
+  shared_preferences: ^2.5.3
+  table_calendar: ^3.2.0
+  flutter_svg: ^2.3.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/tree/

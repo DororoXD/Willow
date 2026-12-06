@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Willow API (Flask)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend/run.py",
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/backend/.env",
+      "justMyCode": true
+    },
+    {
+      "name": "Willow App (Flutter)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "cwd": "${workspaceFolder}/mobile"
+    },
+    {
+      "name": "Willow App (Flutter, phone on Wi-Fi)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "cwd": "${workspaceFolder}/mobile",
+      "args": ["--dart-define=API_BASE_URL=http://192.168.1.20:5000/api"]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Run API + App",
+      "configurations": ["Willow API (Flask)", "Willow App (Flutter)"]
+    }
+  ]
+}

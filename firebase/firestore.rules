@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// NFR Security: every document can only be read/written by its owner.
+// The Flask API uses the Admin SDK (which bypasses these rules); these rules protect the
+// database if anyone tries to access Firestore directly from a client.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function ownsExisting() { return signedIn() && resource.data.userId == request.auth.uid; }
+    function ownsNew() { return signedIn() && request.resource.data.userId == request.auth.uid; }
+
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /gamificationState/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false; // only the API's gamification engine may change the tree
+    }
+
+    match /burnoutScores/{id} {
+      allow read: if ownsExisting();
+      allow write: if false; // only the API's prediction engine writes scores
+    }
+
+    match /{collection}/{id} {
+      allow read, update, delete: if collection in ['tasks', 'wellnessLogs', 'journalEntries', 'focusSessions'] && ownsExisting();
+      allow create: if collection in ['tasks', 'wellnessLogs', 'journalEntries', 'focusSessions'] && ownsNew();
+    }
+  }
+}

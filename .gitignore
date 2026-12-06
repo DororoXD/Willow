@@ -1,0 +1,27 @@
+# ---- secrets: never commit ----
+backend/.env
+backend/serviceAccountKey.json
+*serviceAccount*.json
+mobile/android/app/google-services.json
+mobile/ios/Runner/GoogleService-Info.plist
+
+# ---- Python ----
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ---- Flutter / Dart ----
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+
+# ---- OS / editor ----
+.DS_Store
+.idea/
+
+# ---- Other ----
+mobile/build-log.txt
+firebase/.firebase/
+*.log
