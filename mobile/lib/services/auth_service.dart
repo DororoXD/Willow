@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-
+import 'package:flutter/foundation.dart' show kIsWeb;
 import '../core/cache.dart';
 import 'willow_api.dart';
 
@@ -26,7 +26,9 @@ class AuthService {
   /// Google login auto-fills the display name from the Google account.
   /// Android: add your SHA-1 fingerprint in Firebase Console for this to work.
   Future<void> signInWithGoogle() async {
-    final cred = await _auth.signInWithProvider(GoogleAuthProvider());
+    final cred = kIsWeb
+    ? await _auth.signInWithPopup(GoogleAuthProvider())
+    : await _auth.signInWithProvider(GoogleAuthProvider());
     final user = cred.user;
     if (user != null && (cred.additionalUserInfo?.isNewUser ?? false)) {
       await WillowApi.instance.createProfile(

@@ -17,10 +17,7 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -62,7 +59,17 @@ class DefaultFirebaseOptions {
     messagingSenderId: '180879304283',
     projectId: 'willow-app-2026-fa499',
     storageBucket: 'willow-app-2026-fa499.firebasestorage.app',
+    androidClientId: '180879304283-h4hd21kc8jtsgojdliuh0dk6bamq0v5k.apps.googleusercontent.com',
     iosClientId: '180879304283-ko1fj27t3fa40lb7seca1q753th8shfo.apps.googleusercontent.com',
     iosBundleId: 'com.willow.willow',
+  );
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyBf2BAH75g2qtSEv7lP1UKLgmLNR0vv6_0',
+    appId: '1:180879304283:web:3b49b94aa1eef20c05c17e',
+    messagingSenderId: '180879304283',
+    projectId: 'willow-app-2026-fa499',
+    authDomain: 'willow-app-2026-fa499.firebaseapp.com',
+    storageBucket: 'willow-app-2026-fa499.firebasestorage.app',
+    measurementId: 'G-VMTMY8QXMW',
   );
 }
