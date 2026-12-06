@@ -12,7 +12,7 @@ class AppConfig {
     defaultValue: 'http://10.0.2.2:5000/api',
   );
 
-  static const requestTimeout = Duration(seconds: 30);
+  static const requestTimeout = Duration(seconds: 90);
 
   static const focusMinutes = 25;
   static const breakMinutes = 5;
