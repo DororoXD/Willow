@@ -52,18 +52,17 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // ---- Dark willow header ----
               Container(
                 height: 330,
                 decoration: const BoxDecoration(
                   color: WillowColors.forest,
                   borderRadius: BorderRadius.vertical(bottom: Radius.circular(40)),
                 ),
-                child: SafeArea(
+                child: const SafeArea(
                   bottom: false,
                   child: Stack(
                     children: [
-                      const Positioned(
+                      Positioned(
                         left: 24,
                         top: 4,
                         child: Text(
@@ -73,14 +72,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       Positioned.fill(
                         top: 50,
-                        child: const WillowTree(stage: 4, height: 240),
+                        child: WillowTree(stage: 4, height: 240),
                       ),
                     ],
                   ),
                 ),
               ),
-
-              // ---- Form ----
               Padding(
                 padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
                 child: Column(
