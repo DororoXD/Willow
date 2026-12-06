@@ -18,6 +18,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _busy = false;
+  bool _showPassword = false;
   String? _error;
 
   Future<void> _run(Future<void> Function() action) async {
@@ -102,17 +103,30 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 10),
                     TextFormField(
                       controller: _password,
-                      obscureText: true,
+                      obscureText: !_showPassword,
                       autofillHints: const [AutofillHints.password],
                       decoration: InputDecoration(
                         hintText: 'Password',
                         prefixIcon: const Icon(Icons.lock_outline_rounded),
-                        suffixIcon: TextButton(
-                          onPressed: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (_) => ForgotPasswordScreen(initialEmail: _email.text)),
-                          ),
-                          child: const Text('Forgot?'),
+                        suffixIcon: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              tooltip: _showPassword ? 'Hide password' : 'Show password',
+                              icon: Icon(
+                                _showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                                color: WillowColors.moss,
+                              ),
+                              onPressed: () => setState(() => _showPassword = !_showPassword),
+                            ),
+                            TextButton(
+                              onPressed: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => ForgotPasswordScreen(initialEmail: _email.text)),
+                              ),
+                              child: const Text('Forgot?'),
+                            ),
+                          ],
                         ),
                       ),
                       validator: (v) => v != null && v.isNotEmpty ? null : 'Enter your password',

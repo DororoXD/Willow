@@ -16,6 +16,7 @@ class _SignupScreenState extends State<SignupScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _busy = false;
+  bool _showPassword = false;
   String? _error;
 
   Future<void> _submit() async {
@@ -73,10 +74,20 @@ class _SignupScreenState extends State<SignupScreen> {
                   validator: (v) => v != null && v.contains('@') ? null : 'Enter a valid email',
                 ),
                 const SizedBox(height: 12),
-                TextFormField(
+                                TextFormField(
                   controller: _password,
-                  obscureText: true,
-                  decoration: const InputDecoration(labelText: 'Password (min 6 characters)'),
+                  obscureText: !_showPassword,
+                  decoration: InputDecoration(
+                    labelText: 'Password (min 6 characters)',
+                    suffixIcon: IconButton(
+                      tooltip: _showPassword ? 'Hide password' : 'Show password',
+                      icon: Icon(
+                        _showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                        color: WillowColors.moss,
+                      ),
+                      onPressed: () => setState(() => _showPassword = !_showPassword),
+                    ),
+                  ),
                   validator: (v) => v != null && v.length >= 6 ? null : 'At least 6 characters',
                 ),
                 const SizedBox(height: 20),
