@@ -9,7 +9,7 @@
 class AppConfig {
   static const apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://10.0.2.2:5000/api',
+    defaultValue: 'https://willow-ci18.onrender.com/api',
   );
 
   static const requestTimeout = Duration(seconds: 90);
