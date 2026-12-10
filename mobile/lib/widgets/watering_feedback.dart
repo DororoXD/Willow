@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../core/theme.dart';
 import '../models/watering_result.dart';
 
-/// Shows the "+2 water" snackbar after any watering action, and a dialog for
-/// stage-ups or new badges so the reward feels immediate.
 Future<void> showWateringFeedback(BuildContext context, WateringResult? r) async {
   if (r == null || !context.mounted) return;
 
@@ -18,24 +16,50 @@ Future<void> showWateringFeedback(BuildContext context, WateringResult? r) async
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        icon: const Icon(Icons.park, color: WillowColors.leaf, size: 40),
-        title: Text(r.stageUp
-            ? 'Your willow grew into a ${r.stageName}!'
-            : r.justFullyWatered
-                ? 'Fully watered today!'
-                : 'New badge unlocked!'),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+        icon: Container(
+          width: 72,
+          height: 72,
+          decoration: const BoxDecoration(color: WillowColors.mintSoft, shape: BoxShape.circle),
+          child: const Icon(Icons.park_rounded, color: WillowColors.forest, size: 40),
+        ),
+        title: Text(
+          r.stageUp
+              ? 'Your willow grew into a ${r.stageName}!'
+              : r.justFullyWatered
+                  ? 'Fully watered today!'
+                  : 'New badge unlocked!',
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontWeight: FontWeight.w800, color: WillowColors.forest),
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (r.justFullyWatered) Text('Streak: ${r.streakDays} day${r.streakDays == 1 ? '' : 's'} 🔥'),
+            if (r.justFullyWatered)
+              Text(
+                'Streak: ${r.streakDays} day${r.streakDays == 1 ? '' : 's'} 🔥',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: WillowColors.moss, fontSize: 16),
+              ),
             for (final b in r.newBadges) ...[
               const SizedBox(height: 12),
               Text('🏅 ${b.name}', style: const TextStyle(fontWeight: FontWeight.bold)),
-              Text(b.description, textAlign: TextAlign.center),
+              Text(b.description, textAlign: TextAlign.center, style: const TextStyle(color: WillowColors.moss)),
             ],
           ],
         ),
-        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Yay!'))],
+        actionsAlignment: MainAxisAlignment.center,
+        actionsPadding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(160, 48),
+              padding: const EdgeInsets.symmetric(horizontal: 32),
+            ),
+            child: const Text('Yay!'),
+          ),
+        ],
       ),
     );
   }
