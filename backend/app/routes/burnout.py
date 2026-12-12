@@ -5,6 +5,7 @@ from .. import repository as repo
 from ..auth import require_auth
 from ..services.recommendations import recommend
 from ..utils import request_date, serialize
+from .assessment import run_prediction
 from .insights import personal_tip_messages, with_personal_tips
 
 bp = Blueprint("burnout", __name__)

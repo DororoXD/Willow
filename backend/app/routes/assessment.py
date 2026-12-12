@@ -5,6 +5,7 @@ from .. import repository as repo
 from ..auth import require_auth
 from ..errors import ApiError
 from ..services import burnout_model, cbi
+from ..services.recommendations import recommend
 from .insights import personal_tip_messages, with_personal_tips
 from ..utils import body_json, now_utc, request_date, serialize
 
