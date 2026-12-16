@@ -13,7 +13,7 @@ Future<bool?> showTaskForm(BuildContext context, {Task? existing, DateTime? init
     showDragHandle: true,
     builder: (_) => Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-      child: _TaskForm(existing: existing, initialDate: initialDate),
+      child: SafeArea(top: false, child: _TaskForm(existing: existing, initialDate: initialDate)),
     ),
   );
 }

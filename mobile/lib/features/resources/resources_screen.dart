@@ -48,7 +48,7 @@ class ResourcesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Support resources')),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.of(context).padding.bottom),
         children: [
           const Text(
             "You don't have to handle everything alone. Reaching out is a sign of strength.",

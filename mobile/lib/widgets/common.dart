@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
@@ -179,6 +181,24 @@ class PriorityTag extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
       decoration: BoxDecoration(color: color.withValues(alpha: .14), borderRadius: BorderRadius.circular(8)),
       child: Text(priority, style: TextStyle(color: color, fontSize: 11.5, fontWeight: FontWeight.w700)),
+    );
+  }
+}
+class FillScrollView extends StatelessWidget {
+  final EdgeInsets padding;
+  final Widget child;
+  const FillScrollView({super.key, this.padding = EdgeInsets.zero, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: padding,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: math.max(0, constraints.maxHeight - padding.vertical)),
+          child: IntrinsicHeight(child: child),
+        ),
+      ),
     );
   }
 }
