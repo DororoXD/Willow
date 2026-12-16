@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../services/willow_api.dart';
@@ -47,8 +49,11 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
   @override
   Widget build(BuildContext context) {
     final prompt = widget.prompt ?? JournalEditorScreen.promptForToday();
+    final media = MediaQuery.of(context);
+    final short = media.size.height - media.viewInsets.bottom < 420;
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: short ? 48 : null,
         title: const Text('New entry', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
         actions: [
           Padding(
@@ -72,30 +77,34 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
       ),
       body: SafeArea(
         top: false,
-        minimum: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Expanded(
-              child: TextField(
-                controller: _text,
-                autofocus: true,
-                maxLines: null,
-                expands: true,
-                maxLength: 10000,
-                textAlignVertical: TextAlignVertical.top,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(hintText: prompt),
+        minimum: EdgeInsets.symmetric(horizontal: 16, vertical: short ? 4 : 16),
+        child: LayoutBuilder(
+          builder: (context, constraints) => ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              SizedBox(
+                height: math.max(120, constraints.maxHeight - 72),
+                child: TextField(
+                  controller: _text,
+                  autofocus: true,
+                  maxLines: null,
+                  expands: true,
+                  maxLength: 10000,
+                  textAlignVertical: TextAlignVertical.top,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: InputDecoration(hintText: prompt),
+                ),
               ),
-            ),
-            const SizedBox(height: 8),
-            const Row(
-              children: [
-                Icon(Icons.lock_outline, size: 16),
-                SizedBox(width: 6),
-                Expanded(child: Text('Private. Never read or analysed by Willow.  💧 +2 water')),
-              ],
-            ),
-          ],
+              const SizedBox(height: 8),
+              const Row(
+                children: [
+                  Icon(Icons.lock_outline, size: 16),
+                  SizedBox(width: 6),
+                  Expanded(child: Text('Private. Never read or analysed by Willow.  💧 +2 water')),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
