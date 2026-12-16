@@ -47,13 +47,14 @@ class _MoodCheckinScreenState extends State<MoodCheckinScreen> {
     return Scaffold(
       appBar: AppBar(leading: const WillowBackButton(), leadingWidth: 64, title: const Text('Mood check-in')),
       body: SafeArea(
-        child: Padding(
+        child: FillScrollView(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text('How are you\nfeeling today?', style: text.headlineMedium),
               const Spacer(),
+              const SizedBox(height: 16),
 
               Center(
                 child: AnimatedContainer(
@@ -116,6 +117,7 @@ class _MoodCheckinScreenState extends State<MoodCheckinScreen> {
                 ),
               ),
               const Spacer(flex: 2),
+              const SizedBox(height: 24),
               WaterButton(
                 label: 'Save and water +2',
                 busy: _busy,

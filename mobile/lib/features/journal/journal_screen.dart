@@ -57,8 +57,8 @@ class _JournalScreenState extends State<JournalScreen> {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+      builder: (sheetContext) => SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(24, 0, 24, 32 + MediaQuery.of(sheetContext).padding.bottom),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

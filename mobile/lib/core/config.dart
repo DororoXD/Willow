@@ -1,5 +1,3 @@
-/// Where the Flask API is running.
-///
 /// * Android emulator  -> http://10.0.2.2:5000/api   (10.0.2.2 = your laptop)
 /// * iOS simulator     -> http://localhost:5000/api
 /// * Physical phone    -> http://<your-laptop-Wi-Fi-IP>:5000/api  (same Wi-Fi)

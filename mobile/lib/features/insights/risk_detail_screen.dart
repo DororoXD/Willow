@@ -47,7 +47,7 @@ class RiskDetailScreen extends StatelessWidget {
         title: Text(justSubmitted ? 'Your results' : 'Burnout risk'),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+        padding: EdgeInsets.fromLTRB(20, 8, 20, 24 + MediaQuery.of(context).padding.bottom),
         children: [
           Container(
             padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),

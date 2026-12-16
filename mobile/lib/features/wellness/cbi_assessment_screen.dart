@@ -86,7 +86,7 @@ class _CbiAssessmentScreenState extends State<CbiAssessmentScreen> {
         ],
       ),
       body: SafeArea(
-        child: Padding(
+        child: FillScrollView(
           padding: const EdgeInsets.fromLTRB(24, 4, 24, 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

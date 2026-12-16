@@ -70,8 +70,9 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
           ),
         ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
+      body: SafeArea(
+        top: false,
+        minimum: const EdgeInsets.all(16),
         child: Column(
           children: [
             Expanded(
