@@ -1,7 +1,7 @@
 name: willow
 description: Willow - workload, wellness and burnout-prevention app with a willow tree you grow.
 publish_to: "none"
-version: 1.0.0+4
+version: 1.0.0+5
 
 environment:
   sdk: ">=3.6.0 <4.0.0"
