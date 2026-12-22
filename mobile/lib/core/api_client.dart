@@ -52,22 +52,21 @@ class ApiClient {
       res = await request().timeout(AppConfig.requestTimeout);
     } on TimeoutException {
       throw ApiException('The server took too long to respond.');
-    } catch (e) {
-      throw ApiException(
-        "Can't reach the Willow server at ${AppConfig.apiBaseUrl}. "
-        'Is the backend running? ($e)',
-      );
-    }
+      } catch (_) {
+        throw ApiException(
+        "Can't connect to Willow. Check your internet connection and try again.",
+        );
+      }
 
-    dynamic decoded;
+     dynamic decoded;
     try {
       decoded = res.body.isEmpty ? null : jsonDecode(res.body);
     } on FormatException {
-      throw ApiException(
-        'Server error (${res.statusCode}). Check the terminal running the backend for details.',
+        throw ApiException(
+        'Something went wrong on the server (${res.statusCode}). Please try again later.',
         res.statusCode,
-      );
-    }
+        );
+      }
     if (res.statusCode >= 200 && res.statusCode < 300) return decoded;
 
     final msg = decoded is Map && decoded['error'] != null

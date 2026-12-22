@@ -452,10 +452,10 @@ class _OfflineDashboard extends StatelessWidget {
         const SizedBox(height: 8),
         const Text("You're offline. Showing your last saved results.", textAlign: TextAlign.center),
         const SizedBox(height: 6),
-        Text(
-          reason,
+        const Text(
+          'Check your internet connection and try again.',
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 12, color: WillowColors.moss),
+          style: TextStyle(fontSize: 12, color: WillowColors.moss),
         ),
         const SizedBox(height: 16),
         _RiskCard(risk: risk, onTap: () {}),
